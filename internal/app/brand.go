@@ -32,7 +32,9 @@ var Brand = platform.Brand{
 	Nav: []platform.NavItem{
 		{Href: "/app/chats", Label: "Chats", Icon: "chat", Min: "viewer"}, {Href: "/app/libraries", Label: "Libraries", Icon: "folder", Min: "viewer"}, {Href: "/app/pages", Label: "Pages", Icon: "file", Min: "viewer"}, {Href: "/app/assistants", Label: "Assistants", Icon: "users", Min: "viewer"}, {Href: "/app/prompts", Label: "Prompts", Icon: "list", Min: "viewer"},
 	},
-	Metrics:   map[string]string{"questions": "questions"},
+	Metrics: map[string]string{"questions": "questions"},
+	Post: platform.Post{Title: "Ask where it says so", Summary: "The most useful question to a machine that knows everything.",
+		Body: "A fluent answer sounds the same whether it is right or wrong. The way to tell them apart is to ask for the place in the document.\n\nOpen the source for every answer that costs money or trust: the notice period, the discount, the promise to a customer. For the rest a sample is enough. If one in ten samples is wrong, the documents are usually out of date, and that is worth knowing too.\n\nFolio puts the number of the source next to the sentence. A sentence without a number deserves your doubt."},
 	About:     []string{"An answer you cannot check is a rumour. Folio puts the source next to the sentence.", "It is built for teams whose knowledge sits in handbooks, contracts and meeting notes, and who want to keep those files on their own server."},
 	DocsIntro: "Ask your libraries from other apps and keep their files up to date.",
 }
