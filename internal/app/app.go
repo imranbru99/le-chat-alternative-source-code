@@ -28,6 +28,7 @@ CREATE INDEX IF NOT EXISTS ix_lines ON lines(chat_id,id);
 CREATE TABLE IF NOT EXISTS files(id INTEGER PRIMARY KEY AUTOINCREMENT, workspace_id INTEGER NOT NULL, library_id INTEGER REFERENCES libraries(id) ON DELETE CASCADE, chat_id INTEGER REFERENCES chats(id) ON DELETE CASCADE, name TEXT NOT NULL, url TEXT NOT NULL DEFAULT '', size INTEGER NOT NULL, parts INTEGER NOT NULL, created_by INTEGER NOT NULL, created_at INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS ix_files ON files(workspace_id,library_id);
 CREATE VIRTUAL TABLE IF NOT EXISTS passages USING fts5(text, name, file_id UNINDEXED, tokenize='porter unicode61 remove_diacritics 2');
+INSERT INTO passages(passages,rank) VALUES('secure-delete',1);
 CREATE TRIGGER IF NOT EXISTS files_gone AFTER DELETE ON files BEGIN DELETE FROM passages WHERE rowid BETWEEN old.id*10000 AND old.id*10000+9999; END;
 CREATE TABLE IF NOT EXISTS pages(id INTEGER PRIMARY KEY AUTOINCREMENT, workspace_id INTEGER NOT NULL, created_by INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, title TEXT NOT NULL, body TEXT NOT NULL, access TEXT NOT NULL DEFAULT 'private', link TEXT NOT NULL DEFAULT '', version INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS ix_pages ON pages(workspace_id,updated_at);
